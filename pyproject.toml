@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harness-exchange"
+version = "0.1.0"
+description = "Exchange agent/chat sessions between codex, opencode, and claude-code"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "harness-exchange contributors"},
+]
+keywords = ["codex", "opencode", "claude", "harness", "session", "exchange", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "questionary>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "build>=1.0",
+    "twine>=5.0",
+]
+
+[project.scripts]
+harness-exchange = "harnessexchange.__main__:main"
+
+[project.urls]
+Source = "https://github.com/cnmoro/harness-exchange"
+Tracker = "https://github.com/cnmoro/harness-exchange/issues"
+
+[tool.setuptools.packages.find]
+include = ["harnessexchange*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
